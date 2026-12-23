@@ -2,6 +2,8 @@
 
 Yhden sivun seuraesittely Next.js + Tailwind -pinolla. Tumma teema, mobile-first, ei evästeitä.
 
+> **Sisällön päivittäjälle:** aloita [YLLAPITO.md](YLLAPITO.md):stä. Se kertoo, mistä mikin sisältö tulee (Sheet / repo) ja miten muutokset julkaistaan.
+
 ## Pikastartti
 
 ```bash
@@ -77,7 +79,9 @@ Aikataulu päivittyy automaattisesti ~10 minuutin välein (Next.js ISR).
 
 Jos muuttujaa ei ole, sivu näyttää `content/schedule-fallback.json` -tiedoston ja korostaa että automaattipäivitys ei ole käytössä.
 
-**Sallitut päivien nimet:** Maanantai, Tiistai, Keskiviikko, Torstai, Perjantai, Lauantai, Sunnuntai. Muut päivien nimet näytetään listan loppuun.
+**Sallitut päivien nimet:** Maanantai, Tiistai, Keskiviikko, Torstai, Perjantai, Lauantai, Sunnuntai. Muilla päivän nimillä olevat rivit eivät näy sivulla.
+
+**Peruskurssit** eivät tule Sheetistä vaan tiedostosta `content/peruskurssit.json`: laji, aloituspäivä (`pp.kk.vvvv`) ja viikoittaiset ajat. Ne näkyvät Peruskurssit-korteissa ja viikkoaikataulussa ("Laji - peruskurssi, alkaen pp.kk."). Samassa tiedostossa `vakiomuutokset` kertoo, mitkä Sheetin vakiotreenit poistuvat tai minkä aika muuttuu pekujen ajaksi; muutokset tulevat voimaan aikaisimpana aloituspäivänä (`applyPekkuMuutokset` tiedostossa `lib/schedule.ts`). Kun pekut loppuvat, tyhjennä `kurssit`- ja `vakiomuutokset`-listat. Virheellinen päivä tai aika kaataa buildin, jolloin edellinen versio jää näkyviin. Tarkemmin: [YLLAPITO.md](YLLAPITO.md).
 
 ### 3. Logo & hero-tausta
 
@@ -99,7 +103,7 @@ Toleranssi (viimeinen luku) säätää kuinka lähellä valkoista pikseli muuttu
 ```
 app/                Next.js App Router (layout, etusivu, globals.css)
 components/         Sivun osiot (Nav, Hero, Lajit, ...)
-content/            Sisältötiedostot (site.json, schedule-fallback.json)
+content/            Sisältötiedostot (site.json, peruskurssit.json, schedule-fallback.json)
 lib/                Tyypit ja Sheets-haku
 public/images/      Kuvat
 ```
@@ -137,9 +141,9 @@ indeksoi Vercelin esikatselu-URL:ia erikseen vaikka se olisikin saavutettavissa.
 
 ## Deploy
 
-1. Push GitHubiin
-2. Vercel: Import → valitse repo
-3. Ympäristömuuttujat:
-   - `NEXT_PUBLIC_SCHEDULE_CSV_URL` — Google Sheets CSV-URL (treeniajat)
-4. Lopulliseen tuotantoon: yhdistä `kickboxingteam.com` Vercelin domain settingsissä,
-   Cloudflare DNS → CNAME Verceliin. Indeksointi on päällä automaattisesti.
+Nykytila: repo `kickboxingteam/kbt-oulu-site` (GitHub), Vercel-projekti `kbt-oulu-site`
+seuran tilillä, joka julkaisee automaattisesti jokaisen `master`-pushin. Domain
+`kickboxingteam.com`: nimipalvelimet Vercelissä (`ns1/ns2.vercel-dns.com`),
+rekisteröinti Zonerilla. Vercelin ympäristömuuttuja:
+
+- `NEXT_PUBLIC_SCHEDULE_CSV_URL` — Google Sheetsin julkaistu CSV-URL (viikkoaikataulu)
