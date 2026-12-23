@@ -6,6 +6,8 @@ import { groupByDay, DAY_ORDER, type ScheduleRow } from "@/lib/schedule";
 export type ScheduleTableRow = ScheduleRow & {
   pekkuStart?: string;
   pekkuStartDate?: string;
+  /** Lisätieto lajin perään, esim. "8.1. asti" pekujen korvaamalle vakiotreenille. */
+  note?: string;
 };
 
 const sportKeywords: Array<{ keyword: string; classes: string }> = [
@@ -171,6 +173,11 @@ export default function ScheduleTable({
                         {row.pekkuStart && (
                           <span className="ml-2 whitespace-nowrap text-xs text-[color:var(--color-text-muted)]">
                             alkaen {row.pekkuStart}
+                          </span>
+                        )}
+                        {row.note && (
+                          <span className="ml-2 whitespace-nowrap text-xs text-[color:var(--color-text-muted)]">
+                            {row.note}
                           </span>
                         )}
                       </td>

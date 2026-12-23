@@ -1,0 +1,43 @@
+{
+  "_ohje": "Peruskurssit, jotka näkyvät sivulla (Peruskurssit-kortit, lajikortit ja viikkoaikataulu \"Laji - peruskurssi\"). laji = sama nimi kuin Lajit-osiossa (MMA, Potkunyrkkeily, BJJ, Lukkopaini). aloitus = pp.kk.vvvv, ajat muodossa 20:00, paiva = täysi viikonpäivän nimi. vakiomuutokset = Sheetin vakiotreenit, jotka pekujen ajaksi poistuvat (\"poistuu\": true) tai joiden aika muuttuu (\"uusiAlku\" / \"uusiLoppu\": \"20:00\"); rivi tunnistetaan päivästä, alkamisajasta ja lajista. Muutokset tulevat voimaan aikaisimpana aloituspäivänä. Kun pekut loppuvat, tyhjennä sekä kurssit että vakiomuutokset.",
+  "kurssit": [
+    {
+      "laji": "MMA",
+      "aloitus": "13.1.2027",
+      "ajat": [
+        { "paiva": "Maanantai", "alkaa": "20:00", "loppuu": "21:30" },
+        { "paiva": "Keskiviikko", "alkaa": "19:30", "loppuu": "21:00" }
+      ]
+    },
+    {
+      "laji": "Potkunyrkkeily",
+      "aloitus": "14.1.2027",
+      "ajat": [
+        { "paiva": "Tiistai", "alkaa": "20:00", "loppuu": "21:30" },
+        { "paiva": "Torstai", "alkaa": "20:00", "loppuu": "21:30" }
+      ]
+    },
+    {
+      "laji": "BJJ",
+      "aloitus": "13.1.2027",
+      "ajat": [
+        { "paiva": "Keskiviikko", "alkaa": "19:30", "loppuu": "21:00" },
+        { "paiva": "Perjantai", "alkaa": "18:00", "loppuu": "19:30" }
+      ]
+    },
+    {
+      "laji": "Lukkopaini",
+      "aloitus": "13.1.2027",
+      "ajat": [
+        { "paiva": "Keskiviikko", "alkaa": "19:30", "loppuu": "21:00" },
+        { "paiva": "Perjantai", "alkaa": "18:00", "loppuu": "19:30" }
+      ]
+    }
+  ],
+  "vakiomuutokset": [
+    { "paiva": "Maanantai", "alkaa": "19:00", "laji": "Pysty", "uusiLoppu": "20:00" },
+    { "paiva": "Tiistai", "alkaa": "19:00", "laji": "Pysty - ylemmät", "uusiLoppu": "20:00" },
+    { "paiva": "Perjantai", "alkaa": "18:00", "laji": "Matto - nogi, tekniikka", "poistuu": true },
+    { "paiva": "Perjantai", "alkaa": "19:00", "laji": "Matto - nogi, sparri", "uusiAlku": "19:30" }
+  ]
+}

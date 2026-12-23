@@ -3,6 +3,7 @@ import {
   getSchedule,
   getPeruskurssiInfo,
   getPeruskurssiSchedule,
+  applyPekkuMuutokset,
   type ScheduleRow,
 } from "@/lib/schedule";
 import ScheduleTable, { type ScheduleTableRow } from "./ScheduleTable";
@@ -47,10 +48,11 @@ export default async function Treeniajat() {
     getPeruskurssiSchedule(),
     getPeruskurssiInfo(),
   ]);
-  // Peruskurssit yhdistetään viikkoaikatauluun Sheetin sivupalstasta (F–I);
-  // ne osuvat aikajärjestyksessä päivän loppuun, koska pekut ovat aina viimeiset.
+  // Peruskurssit (content/peruskurssit.json) yhdistetään viikkoaikatauluun, ja
+  // pekujen ajaksi muuttuvat vakiotreenit (vakiomuutokset) päivitetään;
+  // ScheduleTable järjestää rivit päivän sisällä alkamisajan mukaan.
   const mergedRows: ScheduleTableRow[] = [
-    ...schedule.rows,
+    ...applyPekkuMuutokset(schedule.rows),
     ...pekkuRows.map((r) => {
       const startDate = pekkuInfo.get(r.sport.toLowerCase());
       return {
